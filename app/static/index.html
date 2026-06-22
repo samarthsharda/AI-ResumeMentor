@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ResumeMentor AI</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Local Python resume reviewer</p>
+          <h1>ResumeMentor AI</h1>
+          <p class="subtext">
+            Upload your resume, choose a target role, paste a JD, and get ATS checks,
+            role fit, recruiter feedback, bullet rewrites, and a roadmap.
+          </p>
+        </div>
+        <div class="hero-card">
+          <span>No deployment</span>
+          <strong>No paid API calls</strong>
+          <small>Runs on your laptop only</small>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="analysis-form" class="panel">
+          <label class="dropzone" for="resume">
+            <input id="resume" name="resume" type="file" accept=".pdf,.docx" required />
+            <span class="drop-title">Upload resume</span>
+            <span id="file-name" class="drop-hint">PDF or DOCX, under 8 MB</span>
+          </label>
+
+          <label>
+            Target role
+            <select name="role" id="role">
+              <option>SDE Intern</option>
+              <option>Data Analyst</option>
+              <option>ML Engineer</option>
+              <option>Backend Developer</option>
+              <option>Frontend Developer</option>
+            </select>
+          </label>
+
+          <label>
+            Job description
+            <textarea
+              name="job_description"
+              id="job_description"
+              rows="8"
+              placeholder="Paste the job description here for better role matching..."
+            ></textarea>
+          </label>
+
+          <button id="analyze-button" type="submit">Analyze resume</button>
+          <p class="privacy">Files are processed locally and saved only in this project folder.</p>
+        </form>
+
+        <section id="empty-state" class="results empty">
+          <div class="empty-visual">RM</div>
+          <h2>Your recruiter-style report will appear here</h2>
+          <p>Start with a resume and JD. The first report includes parser output, ATS score, missing skills, rewrites, and a roadmap.</p>
+        </section>
+
+        <section id="loading-state" class="results hidden">
+          <div class="loader"></div>
+          <h2>Reviewing your resume...</h2>
+          <p>Parser Agent, ATS Agent, Skill Gap Agent, Rewrite Agent, Recruiter Agent, and Roadmap Agent are working locally.</p>
+        </section>
+
+        <section id="results" class="results hidden"></section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
